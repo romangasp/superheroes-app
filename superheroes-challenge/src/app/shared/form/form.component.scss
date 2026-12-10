@@ -14,6 +14,9 @@
       margin: 0;
       font-size: 1.5rem;
       color: #ffffff;
+      @media (max-width: 895px) {
+        font-size: 1rem;
+      }
     }
   }
 
@@ -33,20 +36,22 @@
     justify-content: center;
     gap: 12px;
     margin-top: 16px;
+
     .cancel-button {
       color: rgb(13, 241, 211);
       border-color: rgb(13, 241, 211);
     }
+
     .submit-button {
       background-color: rgb(13, 241, 211);
       color: #1e1e2f;
     }
+
     .button-disabled {
       background-color: #ccc;
       color: #666;
       cursor: not-allowed;
       border-color: #ccc
-
     }
   }
 }

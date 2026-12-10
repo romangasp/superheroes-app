@@ -2,9 +2,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   button {
     color: white;
   }
+
+  button:hover {
+      color: rgb(13, 241, 211);
+  }
+
   .add-disabled {
     color: #666;
     cursor: not-allowed;
@@ -19,6 +25,59 @@
 h2 {
   color: white;
 }
+
+.first-column {
+  box-sizing: border-box;
+  padding: 5px;
+  display: flex;
+
+  > div {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .images-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    align-content: start;
+    overflow-y: auto;
+
+        .superhero-selected {
+     outline-color: rgb(118, 248, 37);
+  }
+  }
+
+  .image,
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .image {
+    outline: 3px solid transparent;
+    outline-offset: -3px;
+    transition: outline-color 0.2s ease;
+  }
+
+  .image:hover {
+    outline-color: rgb(55, 240, 215);
+  }
+
+  img {
+    display: block;
+    object-fit: contain;
+  }
+}
+
 .first-column,
 .edit-column {
   min-width: 25%;
@@ -44,6 +103,7 @@ h2 {
   gap: 2rem;
   width: 100%;
   height: 200px;
+
   p {
     color: white;
     margin: 0;

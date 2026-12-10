@@ -23,6 +23,7 @@ import { CommonModule } from '@angular/common';
 import { InputComponent } from '../input/input.component';
 import { SliderComponent } from '../slider/slider.component';
 import { Superhero } from '../../features/superheros/models/superhero.model';
+import { heroDataInit } from '../../features/superheros/pages/superheros-page/form-config/superhero-form.config';
 
 //type FormControlType = { value: string; validators: ValidatorFn[] };
 @Component({
@@ -44,11 +45,9 @@ import { Superhero } from '../../features/superheros/models/superhero.model';
 export class FormComponent implements OnInit {
   private fb = inject(FormBuilder);
   config = input.required<formConfig>();
-
   formSubmit = output<typeof this.form.value>();
   formCancel = output();
-  /*eslint-disable*/ //@ts-ignore
-  data = input<Superhero>({});
+  data = input<Superhero>(heroDataInit);
 
   @ViewChild(FormGroupDirective) formGroupDirective!: FormGroupDirective;
 
@@ -58,9 +57,9 @@ export class FormComponent implements OnInit {
   ngOnInit(): void {
     this.form = this.initForm();
     console.log('data form', this.data());
-    if (!!this.data) {
+    // if (!!this.data()) {
       this.form.patchValue(this.data());
-    }
+    // }
   }
 
   initForm(): FormGroup {
@@ -89,7 +88,6 @@ export class FormComponent implements OnInit {
       defaultValues[field.name] = field.defaultValue ?? '';
     });
 
-    // Resets value, and clears dirty/touched/submitted state (removes the red/invalid styling)
     if (this.formGroupDirective) {
       this.formGroupDirective.resetForm(defaultValues);
     } else {

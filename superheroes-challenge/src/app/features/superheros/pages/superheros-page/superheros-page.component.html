@@ -1,13 +1,21 @@
-<div class="first-column"></div>
+<div class="first-column">
+  @if (isAddHero() || isEditHero()) {
+  <div>
+    <h2>Seleccionar superheroe</h2>
+    <div class="images-container">
+      @for(image of imagesList; track image.key){
+      <div (click)="selectSuperhero(image.img)" class="image" [class.superhero-selected]="selected() === image.img">
+        <img [src]="image.img" [alt]="image.name" loading="lazy">
+      </div>
+      }
+    </div>
+  </div>
+  }
+</div>
 <div class="list-container">
   <div class="superhero-header">
     <h2>Superheroes</h2>
-    <button
-      mat-icon-button
-      (click)="addHero()"
-      [disabled]="this.isEditHero()"
-      [class.add-disabled]="this.isEditHero()"
-    >
+    <button mat-icon-button (click)="addHero()" [disabled]="this.isEditHero()" [class.add-disabled]="this.isEditHero()">
       <mat-icon>add_circle</mat-icon>
     </button>
   </div>

@@ -31,6 +31,16 @@ export class SuperheroService {
     });
   }
 
+/*eslint-disable*/ //@ts-ignore
+  updateSuperhero(superhero: Superhero): Observable<Superhero> {
+    console.log(superhero, 'superhero service');
+    return this.http.put<Superhero>(`${this.API_ULR}/${superhero.id}`, superhero, {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+      }),
+    });
+  }
+
   deleteSuperhero(id: string): Observable<DeleteSuperheroResponse> {
     return this.http.delete<DeleteSuperheroResponse>(`${this.API_ULR}/${id}`);
   }

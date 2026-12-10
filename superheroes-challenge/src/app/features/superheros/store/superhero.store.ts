@@ -65,6 +65,32 @@ export class superheroStore {
     );
   }
 
+    updateSuperhero(superhero: Superhero): Observable<Superhero> {
+    this.loading.set(true);
+    this.error.set(null);
+
+      return this.superheroService.updateSuperhero(superhero).pipe(
+      tap((response) => {
+      
+        this.superheros.update((superheros) => superheros.map(hero => hero.id === response.id ? response : hero));
+      }),
+      // map((response)=> {
+      //   console.log('responseMap', response)
+      //   // let superherosFiltered = this.superheros().filter(hero => hero.id === response.id)
+
+      //   // console.log('superherosFiltered',superherosFiltered)
+      //   this.superheros.update(superheros => [ response])
+      // }),
+      catchError((error: HttpErrorResponse) => {
+        this.error.set(error.error.message ?? 'No se pudo crear el superhéroe');
+
+        return throwError(() => error);
+      }),
+      finalize(() => this.loading.set(false)),
+    );
+  }
+
+
   deleteSuperhero(id: string): Observable<DeleteSuperheroResponse> {
     this.loading.set(true);
     this.error.set(null);

@@ -3,12 +3,12 @@
     <mat-list-item>
       <img
         matListItemAvatar
-        src="https://material.angular.dev/assets/img/examples/shiba1.jpg"
+        [src]="getImageUrl(superhero)"
         alt="..."
       />
       <h3 matListItemTitle>{{ superhero.name }}</h3>
       <p matListItemLine>
-        <span>message</span>
+        <span>{{superhero.description}}</span>
       </p>
       <div class="icons-container" matListItemMeta>
         <button mat-icon-button class="edit-button" (click)="onEditAction(superhero.id)">

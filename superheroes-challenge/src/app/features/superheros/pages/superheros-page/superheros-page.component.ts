@@ -13,13 +13,14 @@ import { DialogComponent } from '../../../../shared/dialog/dialog.component';
 import { SpinnerComponent } from '../../../../shared/spinner/spinner.component';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { FORM_CONFIG } from './form-config/superhero-form.config';
+import { FORM_CONFIG, heroDataInit } from './form-config/superhero-form.config';
 import { FormComponent } from '../../../../shared/form/form.component';
 import { Superhero } from '../../models/superhero.model';
 import { EmptyMessageComponent } from '../../../../shared/empty-message/empty-message.component';
 import { InputComponent } from '../../../../shared/input/input.component';
 import { FormControl } from '@angular/forms';
 import { AlertService } from '../../../../core/services/alert-service/alert.service';
+import { SUPERHERO_IMAGES } from './form-config/images-data';
 
 @Component({
   selector: 'app-superheros-page',
@@ -36,7 +37,9 @@ import { AlertService } from '../../../../core/services/alert-service/alert.serv
   styleUrl: './superheros-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
 export class SuperherosPageComponent implements OnInit {
+ 
   public readonly superheroStore = inject(superheroStore);
   private readonly dialog = inject(MatDialog);
   private readonly alertService = inject(AlertService);
@@ -44,14 +47,19 @@ export class SuperherosPageComponent implements OnInit {
   isAddHero = signal<boolean>(false);
   isEditHero = signal<boolean>(false);
   heroId = signal<string>('');
-  /*eslint-disable*/ //@ts-ignore
-  superheroData = signal<Superhero>();
+
+  superheroData = signal<Superhero>(heroDataInit);
   readonly searchControl = new FormControl('');
+  imagesList = SUPERHERO_IMAGES;
+  selected= signal<string>('');
 
   @ViewChild(FormComponent) formComponent!: FormComponent;
 
   ngOnInit(): void {
     this.superheroStore.loadSuperheros();
+    console.log('add ngOninit',this.isAddHero())
+    console.log('edir ngOninit',this.isEditHero())
+    console.log('data', this.superheroData())
   }
 
   openDeleteDialog(id: string) {
@@ -80,25 +88,48 @@ export class SuperherosPageComponent implements OnInit {
   }
 
   openEditForm(id: string): void {
+    //this.isEditHero.set(!this.isEditHero());
+    this.isAddHero.set(false);
+    //if(!this.isEditHero()) return;
     this.heroId.set(id);
     this.superheroStore.getSuperhero(id).subscribe({
       next: (data) => {
         this.superheroData.set(data);
         this.isEditHero.set(true);
+        this.selected.set(data.image || "")
       },
       error: (error) => {
         console.error(error);
-      },
+      },      
     });
   }
 
   addHero(): void {
     this.isAddHero.set(!this.isAddHero());
+    this.isEditHero.set(false);
+
+    this.superheroData.set(heroDataInit);
   }
+
   /*eslint-disable*/ //@ts-ignore
   handleFormSubmit(formData: any) {
-    console.log('Datos:', formData);
-    this.superheroStore.createSuperhero(formData).subscribe({
+    console.log('heroID',this.heroId())
+
+    if(this.isEditHero()) {
+      return this.superheroStore.updateSuperhero({...this.superheroData(), ...formData}).subscribe({
+        next: () => {
+        this.alertService.success('Superhéroe editado correctamente', 'Cerrar');
+        this.formComponent.resetForm();
+        this.superheroData.set(heroDataInit);
+        this.isEditHero.set(false);
+      },
+      error: () => {
+        this.alertService.error('No se pudo editar el superhéroe', 'Cerrar');
+        this.isEditHero.set(false);
+      },})
+    }
+    console.log('DatosCreate:', formData);
+    this.superheroStore.createSuperhero({...formData,image: this.superheroData().image}).subscribe({
       next: () => {
         this.alertService.success('Superhéroe creado correctamente', 'Cerrar');
         this.formComponent.resetForm();
@@ -106,6 +137,7 @@ export class SuperherosPageComponent implements OnInit {
       error: () => {
         this.alertService.error('No se pudo crear el superhéroe', 'Cerrar');
       },
+      
     });
   }
 
@@ -113,8 +145,20 @@ export class SuperherosPageComponent implements OnInit {
     this.superheroStore.searchInput.set(event);
   }
 
+  // isSuperheroSelected(key: string): boolean{
+  //   return key === this.selected();
+  // }
+
+  selectSuperhero(superhero: string): void {
+    console.log('superhero selected',superhero)
+    //this.selected.set(superhero);
+    this.selected.update(current => (current === superhero ? current: superhero));
+    this.superheroData.set({...this.superheroData(),image: this.selected()})
+  } 
+
   handleFormCancel() {
     this.isAddHero.set(false);
     this.isEditHero.set(false);
+    this.selected.set('');
   }
 }
