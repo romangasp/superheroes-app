@@ -20,39 +20,26 @@
     </button>
   </div>
   <div class="input-search-container">
-    <app-input
-      [label]="'Buscar'"
-      [type]="'search'"
-      [placeholder]="'Spiderman'"
-      [control]="searchControl"
-      (searchInput)="updateSearchInput($event)"
-    >
+    <app-input [label]="'Buscar'" [type]="'search'" [placeholder]="'Spiderman'" [control]="searchControl"
+      (searchInput)="updateSearchInput($event)">
     </app-input>
   </div>
   @if (superheroStore.loading()) {
-    <div class="page-spinner">
-      <app-spinner></app-spinner>
-      <p>Cargando Superheroes...</p>
-    </div>
+  <div class="page-spinner">
+    <app-spinner></app-spinner>
+    <p>Cargando Superheroes...</p>
+  </div>
   } @else if (superheroStore.filteredSuperheros().length > 0) {
-    <app-superheros-list
-      class="delete-dialog"
-      [superherosList]="superheroStore.filteredSuperheros()"
-      (deleteAction)="openDeleteDialog($event)"
-      (editAction)="openEditForm($event)"
-    ></app-superheros-list>
+  <app-superheros-list class="delete-dialog" [superherosList]="superheroStore.filteredSuperheros()"
+    (deleteAction)="openDeleteDialog($event)" (editAction)="openEditForm($event)"></app-superheros-list>
   } @else {
-    <app-empty-message></app-empty-message>
+  <app-empty-message></app-empty-message>
   }
 </div>
 
 <div class="edit-column">
   @if (isAddHero() || isEditHero()) {
-    <app-form
-      [config]="formConfig"
-      [data]="superheroData()"
-      (formSubmit)="handleFormSubmit($event)"
-      (formCancel)="handleFormCancel()"
-    />
+  <app-form [config]="formConfig" [data]="superheroData()" (formSubmit)="handleFormSubmit($event)"
+    (formCancel)="handleFormCancel()" />
   }
 </div>
