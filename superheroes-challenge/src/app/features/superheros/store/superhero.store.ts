@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Superhero } from '../models/superhero.model';
 import { DeleteSuperheroResponse, SuperheroService } from '../services/superhero.service';
-import { catchError, finalize, Observable,map, tap, throwError } from 'rxjs';
+import { catchError, finalize, Observable, tap, throwError } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
