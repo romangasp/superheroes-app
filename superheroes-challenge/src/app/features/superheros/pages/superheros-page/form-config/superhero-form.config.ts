@@ -1,5 +1,6 @@
 import { Validators } from '@angular/forms';
 import { formConfig } from '../../../models/config-form.model';
+import { Superhero } from '../../../models/superhero.model';
 
 export const FORM_CONFIG: formConfig = {
   title: 'Crear Superhéroe',
@@ -64,3 +65,18 @@ export const FORM_CONFIG: formConfig = {
     },
   ],
 };
+
+export const heroDataInit: Superhero = {
+    id: '',
+    name: '',
+    description: '',
+    image: '',
+    powerstats: {
+      intelligence: '',
+      strength: '',
+      speed: '',
+      durability: '',
+      power: '',
+      combat: '',
+    }
+  }

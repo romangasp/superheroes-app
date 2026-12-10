@@ -22,7 +22,7 @@
       }
     }
 
-    <footer class="form-buttons">
+    <div class="form-buttons">
       <button class="cancel-button" type="button" mat-stroked-button (click)="onCancel()">
         {{ config().cancelText || 'Cancelar' }}
       </button>
@@ -32,11 +32,11 @@
         type="submit"
         mat-flat-button
         color="primary"
-        [class.button-disabled]="form.invalid"
-        [disabled]="form.invalid"
+        [class.button-disabled]="form.invalid || !this.data().image"
+        [disabled]="form.invalid || !this.data().image"
       >
         {{ config().submitText || 'Guardar' }}
       </button>
-    </footer>
+    </div>
   </form>
 </div>
