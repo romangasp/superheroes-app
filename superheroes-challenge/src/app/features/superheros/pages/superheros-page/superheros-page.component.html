@@ -37,10 +37,12 @@
   } @else if (superheroStore.filteredSuperheros().length > 0) {
     <app-superheros-list
       class="delete-dialog"
-      [superherosList]="superheroStore.filteredSuperheros()"
+      [superherosList]="pageList()"
       (deleteAction)="openDeleteDialog($event)"
       (editAction)="openEditForm($event)"
     ></app-superheros-list>
+    <mat-paginator (page)=handlePageEvent($event) [pageSize]="pageSize()" [length]="this.superheroStore.filteredSuperheros().length" [hidePageSize]="false" [pageSizeOptions]="[3,5,10]" aria-label="Select page">
+    </mat-paginator>
   } @else {
     <app-empty-message></app-empty-message>
   }

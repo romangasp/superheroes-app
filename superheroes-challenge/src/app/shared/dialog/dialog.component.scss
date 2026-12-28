@@ -3,35 +3,35 @@
   justify-content: space-between;
   align-items: center;
   padding: 0px 20px 0 20px;
-  background-color: rgb(141, 228, 216);
+  background-color: var(--color-primary-soft);
   
   h4 {
     margin: 0;
     font-size: 14px;
-    color: #1e1e2f;
+    color: var(--color-text-dark);
   }
 
   .close-button {
     margin-left: auto;
-    color: #1e1e2f;
+    color: var(--color-text-dark);
   }
 }
 
 .dialog-body {
   padding: 20px 24px;
   min-width: 320px;
-  background-color: rgb(141, 228, 216);
-  color: #1e1e2f;
+  background-color: var(--color-primary-soft);
+  color: var(--color-text-dark);
 }
 
 .dialog-footer {
   padding: 12px 24px 16px 24px;
   gap: 8px;
-  background-color: rgb(141, 228, 216);
+  background-color: var(--color-primary-soft);
   
 
   button {
-    color: #1e1e2f;
-    background-color: rgb(55, 240, 215) ;
+    color: var(--color-text-dark);
+    background-color: var(--color-primary-bright);
   }
 }

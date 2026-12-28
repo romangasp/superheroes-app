@@ -2,17 +2,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-left: 20px;
 
   button {
-    color: white;
+    color: var(--color-text-primary);
   }
 
   button:hover {
-      color: rgb(13, 241, 211);
+      color: var(--color-primary);
   }
 
   .add-disabled {
-    color: #666;
+    color: var(--color-text-disabled);
     cursor: not-allowed;
   }
 }
@@ -23,7 +24,7 @@
 }
 
 h2 {
-  color: white;
+  color: var(--color-text-primary);
 }
 
 .first-column {
@@ -50,7 +51,7 @@ h2 {
     overflow-y: auto;
 
         .superhero-selected {
-     outline-color: rgb(118, 248, 37);
+     outline-color: var(--color-selected-outline);
   }
   }
 
@@ -69,7 +70,7 @@ h2 {
   }
 
   .image:hover {
-    outline-color: rgb(55, 240, 215);
+    outline-color: var(--color-primary-bright);
   }
 
   img {
@@ -81,13 +82,12 @@ h2 {
 .first-column,
 .edit-column {
   min-width: 25%;
-  border: solid 2px rgb(55, 240, 215);
-  background-color: #1e1e2f;
+  border: solid 2px var(--color-primary-bright);
+  background-color: var(--color-surface-dark);
   border-radius: 20px;
   height: 100%;
   display: flex;
   position: relative;
-  background-color: #1e1e2f;
   flex-direction: column;
 }
 
@@ -105,8 +105,131 @@ h2 {
   height: 200px;
 
   p {
-    color: white;
+    color: var(--color-text-primary);
     margin: 0;
     text-align: center;
+  }
+}
+
+mat-paginator {
+  background-color: var(--color-background);
+}
+
+
+:host ::ng-deep {
+  // 1. Contenedor principal: columnas apiladas para poner el select arriba y las flechas abajo
+  .mat-mdc-paginator-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    min-height: auto;
+
+  }
+  .mat-mdc-paginator-page-size-label {
+    display: none;
+  }
+
+  // 2. Select de "Items per page" arriba y alineado a la derecha
+  .mat-mdc-paginator-page-size {
+    align-self: flex-end;
+    margin-bottom: 16px;
+  }
+
+  // 3. Ocultar el texto "1 - 10 of 100"
+  .mat-mdc-paginator-range-label {
+    display: none;
+  }
+
+  // 4. Contenedor de las flechas ocupando todo el ancho con space-between
+  .mat-mdc-paginator-range-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .mat-mdc-paginator-page-size-select {
+  // Cambia el color de la flechita desplegable (estado normal y abierto/foco)
+  --mat-select-enabled-arrow-color: var(--color-primary-bright);
+  --mat-select-focused-arrow-color: var(--color-primary-bright);
+}
+
+
+  // 5. Botón de navegación: tamaño igual o mayor al icono para que la sombra quede centrada
+  .mat-mdc-paginator-navigation-previous,
+  .mat-mdc-paginator-navigation-next {
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+
+    // Asegura que el efecto de clic (ripple) y hover cubran exactamente los 80x80px
+    .mat-mdc-button-persistent-ripple,
+    .mat-ripple,
+    .mat-mdc-button-touch-target {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+    }
+  }
+
+  // 6. Tamaño del icono SVG nativo (un poco menor que los 80px para que respire dentro del círculo)
+  .mat-mdc-paginator-icon {
+    width: 60px;
+    height: 60px;
+    fill: var(--color-text-primary);
+  }
+
+.mat-mdc-paginator-page-size-select {
+    width: 70px; // Cambia el ancho del select
+    margin: 0;
+  }
+
+  // 2. Altura y relleno interno del campo
+  .mat-mdc-paginator-page-size-select .mat-mdc-text-field-wrapper {
+    height: 28px; // Cambia la altura del select
+    padding: 0 8px;
+    background-color: var(--color-background); // Color de fondo del select cerrado
+    border-radius: 8px;
+  }
+
+  // Centrar verticalmente el número seleccionado y la flechita
+  .mat-mdc-paginator-page-size-select .mat-mdc-form-field-infix {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    min-height: auto;
+  }
+
+  // 3. Color del borde (estado normal, hover y activo/foco)
+  .mat-mdc-paginator-page-size-select .mdc-notched-outline__leading,
+  .mat-mdc-paginator-page-size-select .mdc-notched-outline__notch,
+  .mat-mdc-paginator-page-size-select .mdc-notched-outline__trailing {
+    border-color: var(--color-text-primary) !important; // Color del borde normal
+    border-width: 2px !important; // Grosor del borde
+  }
+
+  // Borde al pasar el mouse (hover) o abrir el select
+  .mat-mdc-paginator-page-size-select:hover .mdc-notched-outline__leading,
+  .mat-mdc-paginator-page-size-select:hover .mdc-notched-outline__notch,
+  .mat-mdc-paginator-page-size-select:hover .mdc-notched-outline__trailing,
+  .mat-mdc-paginator-page-size-select.mat-focused .mdc-notched-outline__leading,
+  .mat-mdc-paginator-page-size-select.mat-focused .mdc-notched-outline__notch,
+  .mat-mdc-paginator-page-size-select.mat-focused .mdc-notched-outline__trailing {
+    border-color: var(--color-primary-bright) !important; // Color del borde al hacer hover o focus
+  }
+
+  // 4. Color y tamaño del número seleccionado y de la flechita desplegable
+  .mat-mdc-paginator-page-size-select .mat-mdc-select-value {
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mat-mdc-paginator-page-size-select .mat-mdc-select-arrow {
+    color: var(--color-text-primary);
   }
 }

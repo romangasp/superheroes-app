@@ -16,18 +16,18 @@
   --mdc-slider-handle-width: 12px;
   --mdc-slider-handle-height: 12px;
 
-  --mdc-slider-handle-color: #b8b7b7;
-  --mdc-slider-focus-handle-color: #b8b7b7;
-  --mdc-slider-hover-handle-color: #b8b7b7;
+  --mdc-slider-handle-color: var(--color-slider-handle);
+  --mdc-slider-focus-handle-color: var(--color-slider-handle);
+  --mdc-slider-hover-handle-color: var(--color-slider-handle);
 }
 
 :host ::ng-deep mat-slider .mdc-slider__track--active_fill {
-  background: linear-gradient(90deg, #4caf50 0%, #ffeb3b 50%, #f44336 100%) !important;
+  background: linear-gradient(90deg, var(--color-slider-low) 0%, var(--color-slider-medium) 50%, var(--color-slider-high) 100%) !important;
   border: none !important;
 }
 
 :host ::ng-deep mat-slider .mdc-slider__track--inactive {
-  background-color: #2a2050 !important;
+  background-color: var(--color-slider-track) !important;
   opacity: 1 !important;
 }
 

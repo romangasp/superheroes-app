@@ -30,4 +30,18 @@ describe('SpinnerComponent', () => {
 
     expect(spinner).toBeTruthy();
   });
+
+  it('should not show spinner when it is not loading', () => {
+    expect(fixture.nativeElement.querySelector('mat-spinner')).toBeNull();
+  });
+
+  it('should remove spinner after hide', () => {
+    spinnerService.show();
+    fixture.detectChanges();
+
+    spinnerService.hide();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('mat-spinner')).toBeNull();
+  });
 });

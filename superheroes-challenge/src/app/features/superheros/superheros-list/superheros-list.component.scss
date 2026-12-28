@@ -1,22 +1,25 @@
 mat-list-item:hover{
-  border:solid 2px rgb(13, 241, 211);
+  border:solid 2px var(--color-primary);
   border-radius: 10px;
-  // cursor:pointer;
+
   h3,p {
-      color: rgb(13, 241, 211);
+      color: var(--color-primary);
   }
 
+}
+mat-list {
+  height: 60%;
+  padding: 0;
 }
 
 mat-list-item {
   display: flex;
   align-items: center;
-  
   h3 {
-    color: white;
+    color: var(--color-text-primary);
   }
   p{
-    color: rgb(225, 223, 223)
+    color: var(--color-text-secondary)
   }
 
   img {
@@ -28,13 +31,13 @@ mat-list-item {
 
 mat-icon {
   font-size: 20px;
-  color: white;
+  color: var(--color-text-primary);
   cursor:pointer;
 
 }
 
 mat-icon:hover {
-  color: rgb(13, 241, 211);
+  color: var(--color-primary);
 }
 
 .icons-container {

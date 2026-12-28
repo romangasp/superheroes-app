@@ -41,4 +41,15 @@ describe('InputComponent', () => {
     expect(input.placeholder).toBe('Spiderman');
     expect(input.type).toBe('text');
   });
+
+  it('should update the control and emit the value when typing', () => {
+    const emitSpy = spyOn(component.searchInput, 'emit');
+    const input = fixture.nativeElement.querySelector('input');
+
+    input.value = 'Batman';
+    input.dispatchEvent(new Event('input'));
+
+    expect(component.control().value).toBe('Batman');
+    expect(emitSpy).toHaveBeenCalledOnceWith('Batman');
+  });
 });

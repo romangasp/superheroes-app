@@ -1,0 +1,43 @@
+:root {
+  // Principales
+  --color-primary: rgb(13, 241, 211);
+  --color-primary-bright: rgb(55, 240, 215);
+  --color-primary-soft: rgb(141, 228, 216);
+  --color-primary-input: #03ffea;
+
+  // Fondos
+  --color-background: #012644;
+  --color-background-light: #0b2942;
+  --color-surface-dark: #1e1e2f;
+
+  // Textos
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgb(225, 223, 223);
+  --color-text-dark: #1e1e2f;
+  --color-text-selected: #000000;
+  --color-text-disabled: #666666;
+
+  // Estados
+  --color-hover: #0a5695;
+  --color-focus: #2e34e6;
+  --color-selected: #4af9ff;
+  --color-selected-outline: rgb(118, 248, 37);
+  --color-danger: #ee7070;
+  --color-disabled: #cccccc;
+
+  // Inputs
+  --color-input-border: rgba(255, 255, 255, 0.4);
+  --color-input-label: rgba(255, 255, 255, 0.6);
+
+  // Slider
+  --color-slider-handle: #b8b7b7;
+  --color-slider-track: #2a2050;
+  --color-slider-low: #4caf50;
+  --color-slider-medium: #ffeb3b;
+  --color-slider-high: #f44336;
+
+  // Scrollbar
+  --color-scrollbar-track: #f1f1f1;
+  --color-scrollbar-thumb: #888888;
+  --color-scrollbar-thumb-hover: #555555;
+}

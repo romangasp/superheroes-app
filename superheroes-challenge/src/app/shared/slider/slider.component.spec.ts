@@ -38,4 +38,13 @@ describe('SliderComponent', () => {
 
     expect(value.textContent).toContain('80');
   });
+
+  it('should update the control when the slider moves', () => {
+    const input = fixture.nativeElement.querySelector('input');
+
+    input.value = '55';
+    input.dispatchEvent(new Event('input'));
+
+    expect(component.control().value).toBe(55);
+  });
 });
