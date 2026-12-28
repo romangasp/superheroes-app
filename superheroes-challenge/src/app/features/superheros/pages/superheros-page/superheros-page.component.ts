@@ -3,6 +3,7 @@ import {
   Component,
   inject,
   OnInit,
+  computed,
   signal,
   ViewChild,
 } from '@angular/core';
@@ -21,6 +22,7 @@ import { InputComponent } from '../../../../shared/input/input.component';
 import { FormControl } from '@angular/forms';
 import { AlertService } from '../../../../core/services/alert-service/alert.service';
 import { SUPERHERO_IMAGES } from './form-config/images-data';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-superheros-page',
@@ -32,6 +34,7 @@ import { SUPERHERO_IMAGES } from './form-config/images-data';
     FormComponent,
     EmptyMessageComponent,
     InputComponent,
+    MatPaginatorModule,
   ],
   templateUrl: './superheros-page.component.html',
   styleUrl: './superheros-page.component.scss',
@@ -47,11 +50,17 @@ export class SuperherosPageComponent implements OnInit {
   isAddHero = signal<boolean>(false);
   isEditHero = signal<boolean>(false);
   heroId = signal<string>('');
-
+  pageIndex = signal(0);
+  pageSize = signal<number>(3);
   superheroData = signal<Superhero>(heroDataInit);
   readonly searchControl = new FormControl('');
   imagesList = SUPERHERO_IMAGES;
   selected= signal<string>('');
+    pageList = computed(()=> {
+    const start = this.pageIndex() * this.pageSize();
+    const end = start + this.pageSize();
+    return this.superheroStore.filteredSuperheros().slice(start,end);
+  })
 
   @ViewChild(FormComponent) formComponent!: FormComponent;
 
@@ -88,9 +97,7 @@ export class SuperherosPageComponent implements OnInit {
   }
 
   openEditForm(id: string): void {
-    //this.isEditHero.set(!this.isEditHero());
     this.isAddHero.set(false);
-    //if(!this.isEditHero()) return;
     this.heroId.set(id);
     this.superheroStore.getSuperhero(id).subscribe({
       next: (data) => {
@@ -122,6 +129,7 @@ export class SuperherosPageComponent implements OnInit {
         this.formComponent.resetForm();
         this.superheroData.set(heroDataInit);
         this.isEditHero.set(false);
+        this.selected.set('');
       },
       error: () => {
         this.alertService.error('No se pudo editar el superhéroe', 'Cerrar');
@@ -133,6 +141,7 @@ export class SuperherosPageComponent implements OnInit {
       next: () => {
         this.alertService.success('Superhéroe creado correctamente', 'Cerrar');
         this.formComponent.resetForm();
+        this.selected.set('');
       },
       error: () => {
         this.alertService.error('No se pudo crear el superhéroe', 'Cerrar');
@@ -160,5 +169,14 @@ export class SuperherosPageComponent implements OnInit {
     this.isAddHero.set(false);
     this.isEditHero.set(false);
     this.selected.set('');
+  }
+
+    handlePageEvent(event: PageEvent) {
+    console.log('event',event)
+    //const totalPages = signal<number>(0);
+    // let totalPages: number = this.listLength() / this.pageSize();
+    // let pageList = computed(() => this.superherosList().slice(this.pageIndex(),totalPages))
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
   }
 }

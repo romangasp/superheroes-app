@@ -1,23 +1,19 @@
 <mat-list>
   @for (superhero of superherosList(); track superhero.id) {
-    <mat-list-item>
-      <img
-        matListItemAvatar
-        [src]="getImageUrl(superhero)"
-        alt="..."
-      />
-      <h3 matListItemTitle>{{ superhero.name }}</h3>
-      <p matListItemLine>
-        <span>{{superhero.description}}</span>
-      </p>
-      <div class="icons-container" matListItemMeta>
-        <button mat-icon-button class="edit-button" (click)="onEditAction(superhero.id)">
-          <mat-icon>edit</mat-icon>
-        </button>
-        <button mat-icon-button class="delete-button" (click)="onDeleteSuperhero(superhero.id)">
-          <mat-icon>delete</mat-icon>
-        </button>
-      </div>
-    </mat-list-item>
+  <mat-list-item>
+    <img matListItemAvatar [src]="getImageUrl(superhero)" alt="..." />
+    <h3 matListItemTitle>{{ superhero.name }}</h3>
+    <p matListItemLine>
+      <span>{{superhero.description}}</span>
+    </p>
+    <div class="icons-container" matListItemMeta>
+      <button mat-icon-button class="edit-button" (click)="onEditAction(superhero.id)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button class="delete-button" (click)="onDeleteSuperhero(superhero.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </mat-list-item>
   }
 </mat-list>
